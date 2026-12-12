@@ -1,6 +1,6 @@
 # Contributing to PIXIE Creator OS
 
-Read [AGENTS.md](AGENTS.md) first for the shared reading requirement, local authority, checks and existing-work/release boundaries. This route supplements the contribution requirements below.
+Read [AGENTS.md](AGENTS.md) first for shared reading, local authority, checks and existing-work/release boundaries.
 
 ## Mission and participation terms
 
