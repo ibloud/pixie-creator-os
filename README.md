@@ -26,7 +26,7 @@ and [consolidation release](https://github.com/ibloud/ibloud.github.io/blob/main
 
 ## Direction
 
-The default workflow is **My work → Prepare → Share**, with **Connections** explaining optional external services. It supports local audio/video/image previews, public references, caption/credits/accessibility text, reviewed manual handoffs to Bluesky or Repurpose, and self-reported publication links. It does not replace the artist’s DAW, OBS, or distribution services.
+The review slice keeps **My Studio → Prepare → Share**, with **My Apps** explaining optional external services and the remaining creator sections preserving their own boundaries. It supports local audio/video/image previews, public references, caption/credits/accessibility text, reviewed manual handoffs to Bluesky or Repurpose, and self-reported publication links. It does not replace the artist’s DAW, OBS, or distribution services.
 
 ### Product ownership
 
@@ -154,3 +154,54 @@ See [session contract and device checks](docs/creator-session.md). These feature
 ## Morgue experience desk — local demo
 
 Open [the Morgue workspace](morgue/) to rehearse an Ink-driven experience with operator controls, a same-device simulated participant preview, preview-before-release cues for Violet, Mortis and the Pennywise reference label, and a local event feed. Start, pause, resume, end, leave and reset are implemented. No remote participants or Germ/Roomy messaging are connected. A simulated win shows a reward preview linking to the real Violet’s Revenge game; it does not distribute an invitation. See [demo contract](docs/morgue-demo.md).
+
+## Rave Lab event alpha
+
+Open `rave.html` from the existing workspace for a Tarantula/Inpatient-referenced event rehearsal. It implements local downloadable/returnable virtual test passes, an optional shared Streamplace viewer, quiet break/exit, public host configuration export and an explicit Roomy handoff. Real tickets, capacity enforcement, payments, live room moderation and reaction-camera production are not connected. See [onboarding, source research, test evidence and live-pilot requirements](docs/rave-alpha.md). The existing central `styles.css` styles this journey; no replacement app or chat system is created.
+
+### Creator environment review slice
+
+The existing Rave Lab review now also contains the bounded creator environment
+and explicit private-project handoff to Companion. Public production has not been
+updated. See the [existing workflow contract](docs/artist-workflow.md#atmosphere-creator-environment--review-slice-27-october-2026)
+for exact ownership, supported adapters, tests and blocked acceptance. Earlier
+“not connected” statements describe the existing public release, not successful
+acceptance of the two unreleased review candidates.
+
+
+### My Apps review amendment
+
+My Apps now supports a selected, ordered collection from the existing adapter
+registry: Add, configure the public viewer, Launch and Remove. Local shortcut
+preferences survive browser reopening; private-project choices travel through the
+existing draft/export and reviewed Companion save. A launch is neither an install
+nor authorization to control an app. All pages reuse the authoritative shared
+`styles.css`; existing surface identities are preserved. See the [working scope,
+states, permissions and checks](docs/artist-workflow.md#my-apps-amendment--27-october-2026)
+and [existing design/token record](design-qa.md).
+
+
+## Atmosphere Control Plane — app coordination and privacy
+
+**Breadcrumb:** [Creator OS](README.md) → My Apps / Connections → [PIXIE Holdings control plane](https://github.com/ibloud/pixie-holdings) → [PIXIE Ecosystem Guide](https://github.com/Loptr-Lab/pixie-ecosystem-guide).
+
+Creator OS coordinates creative projects and user-selected services across Atmosphere; it is not a replacement for blog, audio, streaming, messaging, DAW, or distribution apps. My Apps should separate four states: **Discovered** (catalog entry), **Added** (user selected), **Connected** (explicit supported authorization), and **Adapter available** (capability implemented but not necessarily authorized). A launch, viewer, URL, or manual handoff is not a service connection.
+
+The curated catalog should be provenance-aware: source URL/type, discovered/checked timestamps, confidence, supported capabilities, compatibility and limitations, and status. Prior candidates such as Leaflet, Streamplace, WhiteWind, and Plyr.fm remain candidates until individually re-verified and capability-tested; do not describe them as installed or connected. Hardware services require separate device evidence and permission checks.
+
+Private project context belongs to the existing Companion/private persistence boundary. Handoffs carry only the minimum user-reviewed draft/context, destination, and stable PIXIE IDs; no credentials, unrelated project data, or media bytes. PDS is for user-approved portable records—not private storage. Disconnect/revoke and export/recovery must be explicit and tested.
+
+**Delivery path:** audit the current adapter registry and My Apps behavior → define catalog provenance and capability contract → implement one verified adapter/handoff → test consent, denial, disconnect, stale entries, focus/accessibility, and leakage → publish a reviewable demo with limitations. This is a plan, not a claim that these integrations are currently live.
+
+See the [Holdings control-plane proposal](https://github.com/ibloud/pixie-holdings) and the [ecosystem decision/review breadcrumb](https://github.com/Loptr-Lab/pixie-ecosystem-guide).
+
+
+## Digital Jockey Network — product space and breadcrumbs
+
+**Breadcrumb:** [PIXIE Creator OS](README.md) → **My Audience** → [Digital Jockey Studio](digital-jockey.html) → [Digital Jockey Network architecture](docs/digital-jockey-network.md) → [Play It Forward / Your Week on Air](https://loptr-lab.github.io/pay-it-forward/radio/).
+
+Creator OS is the creator-side operating workspace: define a station, prepare a show, generate a reusable project prompt, preserve credits and rights, and choose where to publish. Play It Forward is the public-facing community experience and first reference implementation. The two products remain separate and keep their own source-of-truth and data boundaries.
+
+The Digital Jockey Studio prompt generator is a local browser utility. It turns a creator's answers into an editable project prompt; it does not call an AI model, transmit the brief, create a repository, connect accounts, or deploy anything. See [Digital Jockey Network](docs/digital-jockey-network.md) for product roles, phases, permissions, social-network direction, and acceptance gates.
+
+The intended social model is **one network, many stations**: DJs own their profiles and shows; listeners can discover and follow stations, share tracks with context, recommend artists, and collaborate. AT Protocol / Atmosphere is the preferred interoperability direction, but Creator OS currently has no ATProto authentication or publishing connection. Do not describe planned follows, feeds, public profiles, Apple Music import, or live broadcasting as working features.

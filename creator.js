@@ -17,8 +17,8 @@
   }
   const run = fn => { try { fn(); } catch (e) { tell(e.message + '.'); $('workspace-status').focus(); } };
   function navigate(view) {
-    if (!['work', 'prepare', 'share', 'connections'].includes(view)) view = 'work';
-    for (const name of ['work', 'prepare', 'share', 'connections']) $('view-' + name).hidden = name !== view;
+    if (!['work','prepare','share','connections','audience','events','money','hardware','rights','pixie'].includes(view)) view = 'work';
+    for (const name of ['work','prepare','share','connections','audience','events','money','hardware','rights','pixie']) $('view-' + name).hidden = name !== view;
     document.querySelectorAll('[data-view]').forEach(b => {
       if (b.dataset.view === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
@@ -26,6 +26,7 @@
     $(view === 'work' ? 'work-heading' : view + '-heading').focus();
   }
   function render() {
+    if(window.PixieCreatorWorkspace)window.dispatchEvent(new Event('pixie-creator-draft-change'));
     $('active-heading').textContent = state.title.trim() || 'Untitled work';
     const reviewed = state.reviewedRevision === state.revision;
     const confirmed = state.confirmedRevision === state.revision;
@@ -39,7 +40,7 @@
     $('caption-suggestion').textContent = M.captionSuggestion(state, $('caption-style').value);
     $('publication-link').value = '';
     const repurpose = state.destination === 'repurpose';
-    $('destination-help').textContent = repurpose ? 'Upload media to your chosen supported source, such as Dropbox. Then choose its workflow in Repurpose. PIXIE is not connected to that account.' : 'Finish in Bluesky: paste your text, attach your media, set accessibility descriptions, and review before posting. PIXIE is not signed in.';
+    $('destination-help').textContent = repurpose ? 'Upload media to your chosen supported source, such as Dropbox. Then choose its workflow in Repurpose. PIXIE is not connected to that account.' : 'Sign in in your chosen atmosphere app, then paste your text, attach your media, set accessibility descriptions, and review before posting. The button below opens Bluesky; open another app yourself if you prefer. PIXIE is not signed in.';
     $('destination-check').textContent = repurpose ? 'For a Bluesky destination, Repurpose supports video, not text or image posts. Audio needs a supported destination or a video you make in another tool. A work link or PIXIE JSON is not a media source.' : 'Check the destination’s post and media limits. This workspace does not trim, split, transcode, or upload your work.';
     $('handoff-instructions').textContent = repurpose ? 'Keep the media file, upload it to a supported source, and set up or run the workflow in Repurpose. Sharing text is a separate reference; it is not imported automatically.' : 'Copy or download this text. Open Bluesky, attach the original media from Files, then review and publish there. You can shorten the text in Bluesky as needed.';
     $('open-destination').href = repurpose ? 'https://repurpose.io/' : 'https://bsky.app/';
@@ -169,5 +170,6 @@
   window.addEventListener('pagehide', () => { const player = $('media-preview').querySelector('audio,video'); if (player) player.pause(); });
   window.addEventListener('beforeunload', e => { if (state.title || state.caption || state.credits || state.link || state.description || media || state.receipts.length) { e.preventDefault(); e.returnValue = ''; } });
   window.PixieStreamplace.mount($('streamplace-creator'));
+  window.PixieCreatorWorkspace={draft:()=>M.exportDraft(state),restore:raw=>commitImport(M.validate(raw)),clear:()=>{clearMedia();state=M.create(makeId());syncFields();render();},context:patch=>{state=M.edit(state,{environment:{...state.environment,...patch}});render();tell('Creative context changed. Download or return the draft to keep it.');}};
   syncFields(); render(); navigate(location.hash.slice(1) || 'work');
 })();
