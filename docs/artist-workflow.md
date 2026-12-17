@@ -399,6 +399,74 @@ project history, rights and decisions. Import only what the creator selects
 and approves. Private notes and work in progress never return automatically
 to Johnson. Producer access still requires separate agreement.
 
+### Try both products
+
+Use the paired review builds from [Johnson #10](https://github.com/ibloud/tarantula-clone-hero/pull/10)
+and [PIXIE #75](https://github.com/ibloud/pixie-creator-os/pull/75). These instructions
+cover the test branches. The public sites may lack these controls.
+
+1. **Compare in Johnson.** Open `tutor.html#groove-panel` and expand **DAW test**.
+   Read the comparison or play straight A and delayed B. Download and extract
+   `Johnson-groove.zip` in Finder or Files. Keep the four files together.
+   This fixed exercise excludes your answers and any personal brief.
+2. **Edit in your DAW.** Start a 120 BPM, 4/4 project. In Logic Pro on Mac,
+   drag the WAVs from Finder onto separate audio tracks. In GarageBand on
+   iPad, set the song section to at least four bars and use Loop Browser →
+   Files to drag each WAV into Tracks. Start both at bar 1. Solo one at a
+   time. Both end at bar 5. Only B’s offbeat hats move later, by 40 ms.
+   Try fading B out over the last bar. Mute A and bounce or export the song
+   as a new audio file. Keep the editable project and original WAVs.
+3. **Return privately in PIXIE.** Open `session.html`. Back up an existing
+   session first. Choose **Bring back a revised mix**, select the new audio
+   and write “I faded B out over the final bar.” **Cancel** leaves the
+   session unchanged. **Approve mix and note** replaces its audio and note
+   and selects the note for export. Listen in the local player and check
+   the note. If the file fails, try a PCM WAV export.
+4. **Keep your work.** Choose **Review session**, inspect the exact record,
+   then **Confirm this record** and **Download session JSON** before reloading.
+   Uncheck note inclusion before review to omit the sentence. Later, use
+   **Return to an exported session**, select that session JSON and reselect
+   the audio separately. Review again after changes or import.
+
+Johnson’s `manifest.json` describes the original exercise. PIXIE’s session
+JSON restores session details and the included note. It contains no audio,
+filename or path. Keep the brief, rights evidence and mix separately. Session
+approval grants no sharing permission. The artist workflow sharing hold remains.
+
+### Help develop the handoff
+
+Read [PIXIE contribution guidance](../CONTRIBUTING.md) and the Johnson README.
+Check both linked PRs and existing issues before proposing a small change.
+Agree scope, time, credit, visibility and exit terms first. Reviews are voluntary
+and unpaid.
+
+For a fresh local test, run these commands from one parent directory with Git
+and Python 3. Run the two server commands in separate terminals from that directory. Stop each with Ctrl+C.
+
+```sh
+git clone --branch test/synthetic-groove https://github.com/ibloud/tarantula-clone-hero.git
+git clone --branch test/synthetic-groove https://github.com/ibloud/pixie-creator-os.git
+python3 -m http.server 18120 --bind 127.0.0.1 --directory tarantula-clone-hero
+python3 -m http.server 18121 --bind 127.0.0.1 --directory pixie-creator-os
+```
+
+Open [Johnson locally](http://127.0.0.1:18120/tutor.html#groove-panel)
+and [PIXIE locally](http://127.0.0.1:18121/session.html)
+on the same computer. For iPad testing use a tester-accessible review build.
+Localhost on iPad points to the iPad itself.
+
+| Where to help | Suggested first check | Run from that repo with Node 24 |
+| --- | --- | --- |
+| Johnson • `groove.js` | Check ZIP entries and alignment against the manifest | `node --test tests/*.test.js` |
+| PIXIE • `session.js` and `session-model.js` | Test that Cancel and malformed audio preserve an existing note and mix | `node --test tests/session.test.js tests/creator.test.js` |
+
+Report on the relevant PR or issue with the tested commit, device, OS, browser,
+DAW and input method, exact steps, expected and observed results, and anything
+untested. For example, report the bar where drift begins or the control whose
+state VoiceOver misses. Use synthetic examples only. Omit private files, notes,
+paths and account details. Link paired changes, include regression checks and
+leave physical acceptance to human testers.
+
 ### Portable test folder
 
 Keep both WAVs, readable `brief.txt` and `manifest.json` together through every
