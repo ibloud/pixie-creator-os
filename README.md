@@ -54,7 +54,7 @@ The v0.2 local workflow is the default entry point. The tools control panel at `
 
 ### Default artist workflow
 
-[Johnson ↔ DAW ↔ PIXIE](docs/artist-workflow.md#johnson-to-daw-to-pixie) defines the proposed file handoff. External sharing remains on hold even after local confirmation.
+[Johnson ↔ DAW ↔ PIXIE](docs/artist-workflow.md#johnson-to-daw-to-pixie) defines the synthetic test handoff. External sharing remains on hold even after local confirmation.
 
 - Select and preview local audio, video or image media; no upload or remote fetch.
 - Prepare a title, caption, credits/rights, public link and accessibility description.

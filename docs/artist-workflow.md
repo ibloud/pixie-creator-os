@@ -381,8 +381,8 @@ negative tests must pass before treating this artist-workflow block as verified.
 ## Johnson to DAW to PIXIE
 
 **Today.** Johnson plays rule-based sketches and exports text. PIXIE can preview
-selected local media and save a private draft without media bytes. The WAV pair
-and manifest workflow below is proposed and unimplemented.
+selected local media and save a private draft without media bytes. The Johnson test branch exports a synthetic WAV pair
+and manifest. In [Creator session](../session.html), choose **Bring back a revised mix** to approve local audio and a change note. Review and confirm to save session JSON. Keep the mix and its rights records separately. Physical DAW acceptance is pending.
 
 A producer configures Johnson for potential collaborators and learners. Approved
 song references and production explanations lead to original A/B exercises and
@@ -399,7 +399,7 @@ project history, rights and decisions. Import only what the creator selects
 and approves. Private notes and work in progress never return automatically
 to Johnson. Producer access still requires separate agreement.
 
-### Proposed portable folder
+### Portable test folder
 
 Keep both WAVs, readable `brief.txt` and `manifest.json` together through every
 transfer. Render both WAVs at the same sample rate and frame count from the
@@ -432,7 +432,7 @@ Use the actual agreed credit and check source evidence before use. Missing or
 disputed permission stops reuse. MIDI may later add editable notes alongside
 the WAVs. It cannot preserve the rendered sound on its own.
 
-### Acceptance for the next implementation PR
+### Acceptance for the synthetic pilot
 
 1. Generate four bars of synthetic audio only. Keep tempo, melody, sounds and
    levels fixed. Delay only the offbeat hats in B. Check the manifest against
