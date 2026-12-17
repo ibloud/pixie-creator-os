@@ -1110,7 +1110,6 @@ button,:where(html[data-pixie-surface="tools"])  input,:where(html[data-pixie-su
 :where(html[data-pixie-surface="tools"]) .hero-copy p {
   font-size: 15px !important;
   line-height: 1.65 !important;
-  max-width: 72ch;
 }
 
 :where(html[data-pixie-surface="tools"]) .panel-note,:where(html[data-pixie-surface="tools"]) 
@@ -1479,7 +1478,7 @@ button,:where(html[data-pixie-surface="tools"])  input,:where(html[data-pixie-su
 /* Use the workbench's shared type, surfaces, and spacing. */
 :where(html[data-pixie-surface="tools"]) .story-router { padding: var(--ui-pad, 20px); border: 1px solid var(--clr-border); border-radius: 8px; margin: 20px 0; background: var(--clr-raised); font-size: var(--ui-copy, 15px); line-height: 1.55; }
 :where(html[data-pixie-surface="tools"]) .story-router h3 { margin: 0 0 12px; font-size: 18px; line-height: 1.35; }
-:where(html[data-pixie-surface="tools"]) .story-router p { margin: 12px 0; max-width: 72ch; }
+:where(html[data-pixie-surface="tools"]) .story-router p { margin: 12px 0; }
 :where(html[data-pixie-surface="tools"]) .story-router label { display: block; margin: 16px 0; font-size: var(--ui-copy, 15px); }
 :where(html[data-pixie-surface="tools"]) .story-router input:not([type=checkbox]),:where(html[data-pixie-surface="tools"])  .story-router select,:where(html[data-pixie-surface="tools"])  .story-router textarea {
   display: block; width: 100%; min-width: 0; max-width: 48rem; margin-top: 8px;
@@ -1505,8 +1504,8 @@ button,:where(html[data-pixie-surface="tools"])  input,:where(html[data-pixie-su
 
 /* tools · preserved tools-control.css rules */
 /* Uses the existing PIXIE palette, type and panel shell. */
-:where(html[data-pixie-surface="tools"]) .tools-page .hero-copy { max-width: none; padding: 18px 20px 12px; }
-:where(html[data-pixie-surface="tools"]) .tools-page .hero-copy p { max-width: 70ch; }
+
+
 :where(html[data-pixie-surface="tools"]) .tools-page [hidden] { display: none !important; }
 :where(html[data-pixie-surface="tools"]) .tools-content { padding: 20px; overflow-y: auto; min-height: 0; }
 :where(html[data-pixie-surface="tools"]) .tools-content h3 { font-family: var(--font-sans); font-size: 19px; line-height: 1.3; }
