@@ -1622,3 +1622,15 @@ button,:where(html[data-pixie-surface="tools"])  input,:where(html[data-pixie-su
 /* Existing storage-recovery alert: presentation moved out of the controller. */
 :where(html[data-pixie-surface="tools"]) .story-storage-notice{position:fixed;z-index:10000;bottom:3rem;left:1rem;right:1rem;padding:1rem;background:#282033;color:white;border:2px solid #ffcf75}
 :where(html[data-pixie-surface="tools"]) .story-storage-notice button{margin-left:1rem}
+
+#mix-dialog {
+  background: Canvas;
+  color: CanvasText;
+  width: min(32rem, 90vw);
+  max-height: 85vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+}
+#mix-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+#mix-dialog :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
