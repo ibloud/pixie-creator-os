@@ -377,3 +377,95 @@ rights decision was added. Manually recorded links remain self-reported history.
 Other research/tool surfaces retain their own existing contracts; this change does
 not claim universal enforcement throughout every prototype. Synthetic unit/browser
 negative tests must pass before treating this artist-workflow block as verified.
+
+## Johnson to DAW to PIXIE
+
+**Today.** Johnson plays rule-based sketches and exports text. PIXIE can preview
+selected local media and save a private draft without media bytes. The WAV pair
+and manifest workflow below is proposed and unimplemented.
+
+A producer configures Johnson for potential collaborators and learners. Approved
+song references and production explanations lead to original A/B exercises and
+a brief. Johnson cannot book a producer, grant reuse rights or speak for an
+artist. No Ren involvement is implied. Exclude his recordings from tests.
+
+The DAW owns the editable session, recordings and mix. The producer uses Logic
+Pro on Mac and the learner uses GarageBand on iPad as reference setups. Both
+use manual file import and mix export. Neither Johnson nor PIXIE controls the
+timeline in v1.
+
+PIXIE is Loptr Lab’s private creative companion. It keeps the creator’s brief,
+project history, rights and decisions. Import only what the creator selects
+and approves. Private notes and work in progress never return automatically
+to Johnson. Producer access still requires separate agreement.
+
+### Proposed portable folder
+
+Keep both WAVs, readable `brief.txt` and `manifest.json` together through every
+transfer. Render both WAVs at the same sample rate and frame count from the
+same bar boundary, preserving leading silence. In the brief, state the goal,
+what stayed fixed, what changed and what the listener should compare. For
+example, “Which groove leaves more room for the melody? Only the offbeat
+hi-hat timing changes.”
+
+Shared manifest fields apply to both files in this synthetic example. Record
+different sources, credits, methods or restrictions per variant if they differ.
+
+```json
+{
+  "version": 1,
+  "bpm": 120,
+  "meter": "4/4",
+  "startBar": 1,
+  "source": "Original synthesized tones and noise",
+  "credit": "Pilot exercise author",
+  "allowedUse": "Private alignment test only",
+  "generationMethod": "Rule-based synthesis",
+  "files": [
+    { "variant": "A", "file": "A.wav" },
+    { "variant": "B", "file": "B.wav" }
+  ]
+}
+```
+
+Use the actual agreed credit and check source evidence before use. Missing or
+disputed permission stops reuse. MIDI may later add editable notes alongside
+the WAVs. It cannot preserve the rendered sound on its own.
+
+### Acceptance for the next implementation PR
+
+1. Generate four bars of synthetic audio only. Keep tempo, melody, sounds and
+   levels fixed. Delay only the offbeat hats in B. Check the manifest against
+   both files and the written comparison.
+2. In each reference DAW set 120 BPM and 4/4. Import onto separate tracks at
+   bar 1 without stretching or trimming. Alternate solo playback against the
+   click. Both downbeats and melody onsets must stay aligned through the last
+   bar, with both regions ending at bar 5. Reject drift or a clipped pickup.
+3. Revise B in the DAW and export a mix. In PIXIE select and approve only
+   that mix and one sentence such as “I moved the hats closer to the beat.”
+   Preview the mix and verify the note in the private project. Cancel once
+   to check nothing transfers. Keep the audio separately from draft JSON.
+4. Verify edits and imports invalidate review. Require fresh rights review,
+   preview and explicit confirmation. Even after confirmation, external copy,
+   sharing downloads and destination handoffs must remain blocked under the
+   [sharing hold](#visible-hold-implemented-on-the-review-branch).
+   A manifest cannot clear rights or bypass consent.
+5. Complete comparison, stop/replay, export, selection, cancel and review by
+   keyboard with visible, logical focus and no traps. With VoiceOver, identify
+   A/B, read the written difference, hear names, roles, states, progress,
+   failures and recovery actions without relying on color or sound alone.
+   Fix accessibility defects in code. Human testers own physical iPad Safari,
+   VoiceOver, Files/provider and GarageBand checks after merge. Record device,
+   versions and results. Leave these unverified until reported. Missing device
+   access alone does not block merge.
+
+### Follow-up order
+
+1. Prove the synthetic WAV pair and manifest first.
+2. Then try one Citizen DJ sample. Record the item URL, creator, item-level
+   terms, evidence for the intended use and exact credit before including it.
+3. Optionally test Suno only after reviewing upload terms, authority to upload
+   each input and rights for the intended output.
+
+Keep accounts disconnected. Defer AUv3 and direct DAW control until the file
+workflow proves useful.
