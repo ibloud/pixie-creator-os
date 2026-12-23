@@ -31,3 +31,21 @@ test('storage denial is explicit and existing page layouts load from a single sc
  for(const [file,heading] of [['session.html','Keep your place'],['rave.html','Tarantula'],['morgue/','The Morgue'],['tools.html','']]){await p.goto(base+'/'+file);assert.equal(await p.evaluate(()=>document.styleSheets.length),1,file);assert.equal(await p.locator('link[rel="stylesheet"]').getAttribute('href'),file==='morgue/'?'../styles.css':'styles.css');if(heading)assert.match(await p.locator('h1').first().textContent(),new RegExp(heading,'i'));assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,file);}
  assert.deepEqual(errors,[]);await context.close();
 });
+
+
+test('tools prose fills its assigned panel without page overflow',async()=>{
+ const p=await browser.newPage();
+ await p.context().route('https://**/*',r=>r.fulfill({contentType:'text/plain',body:''}));
+ await p.goto(base+'/tools.html');
+ for(const width of [320,390,820,1440]){
+  await p.setViewportSize({width,height:1000});
+  const actual=await p.locator('.tools-page .hero-copy > p').last().evaluate(el=>{
+   const parent=el.parentElement,style=getComputedStyle(parent);
+   return {width:el.getBoundingClientRect().width,available:parent.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight),max:getComputedStyle(el).maxWidth,overflow:document.documentElement.scrollWidth>innerWidth+1};
+  });
+  assert.equal(actual.max,'none','no redundant paragraph measure '+width);
+  assert.ok(Math.abs(actual.width-actual.available)<2,'hero text fills available width '+width);
+  assert.equal(actual.overflow,false,'tools reflow '+width);
+ }
+ await p.close();
+});
