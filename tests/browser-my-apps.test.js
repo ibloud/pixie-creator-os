@@ -49,3 +49,30 @@ test('tools prose fills its assigned panel without page overflow',async()=>{
  }
  await p.close();
 });
+
+test('local DAW mix cancellation, invalid file and private confirmation are distinct',async()=>{
+ const p=await browser.newPage(), errors=[], outside=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.route('**/*',r=>{const u=r.request().url();if(u.startsWith(base)||u.startsWith('blob:'))return r.continue();outside.push(u);return r.abort();});
+ await p.goto(base+'/session.html');
+ const old='Keep my first note', revised='I faded B over the final bar.';
+ const note=p.locator('#note'), dialog=p.locator('#mix-dialog');
+ await note.fill(old);await p.locator('#review').click();await p.locator('#confirm').click();
+ assert.equal(await p.locator('#download').isEnabled(),true);
+ const pcm=Buffer.alloc(44+1600);pcm.write('RIFF',0);pcm.writeUInt32LE(pcm.length-8,4);pcm.write('WAVEfmt ',8);pcm.writeUInt32LE(16,16);pcm.writeUInt16LE(1,20);pcm.writeUInt16LE(1,22);pcm.writeUInt32LE(8000,24);pcm.writeUInt32LE(16000,28);pcm.writeUInt16LE(2,32);pcm.writeUInt16LE(16,34);pcm.write('data',36);pcm.writeUInt32LE(1600,40);
+ const valid={name:'private-synthetic.wav',mimeType:'audio/wav',buffer:pcm};
+ await p.locator('#mix-open').press('Enter');await dialog.waitFor({state:'visible'});
+ await p.locator('#mix-file').setInputFiles(valid);await p.locator('#mix-note').fill('Discard this note');
+ await p.locator('#mix-cancel').click();await dialog.waitFor({state:'hidden'});
+ assert.equal(await note.inputValue(),old);assert.equal(await p.locator('#download').isEnabled(),true);
+ await p.locator('#mix-open').click();await p.locator('#mix-file').setInputFiles({name:'broken.wav',mimeType:'audio/wav',buffer:Buffer.from('not audio')});await p.locator('#mix-note').fill('Invalid file');
+ await p.locator('#mix-approve').click();await p.getByText('Could not verify this mix or the session changed.',{exact:false}).waitFor({timeout:15000});
+ assert.equal(await note.inputValue(),old);await p.locator('#mix-cancel').click();
+ await p.locator('#mix-open').click();await p.locator('#mix-file').setInputFiles(valid);await p.locator('#mix-note').fill(revised);await p.locator('#mix-approve').click();await dialog.waitFor({state:'hidden',timeout:15000});
+ assert.equal(await note.inputValue(),revised);assert.equal(await p.locator('#download').isEnabled(),false,'mix invalidates the earlier confirmation');
+ assert.match(await p.locator('#audio').getAttribute('src'),/^blob:/);
+ await p.locator('#review').click();await p.locator('#confirm').click();
+ const value=await p.locator('#preview').inputValue(),record=JSON.parse(value);assert.equal(record.note,revised);assert.equal(record.audioIncluded,false);
+ assert.ok(!value.includes('private-synthetic.wav')&&!value.includes('blob:'));assert.equal(await p.locator('#download').isEnabled(),true);
+ assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);await p.close();
+});
