@@ -6,7 +6,7 @@
   const tell = message => { $('status').textContent = message; };
   function render() {
     const paused = s.status === 'paused';
-    for (const id of ['title', 'note', 'keep-note', 'review', 'pause', 'audio-file', 'import-session']) $(id).disabled = paused;
+    for (const id of ['title', 'note', 'keep-note', 'review', 'pause', 'audio-file', 'import-session', 'mix-open', 'skip-audio']) $(id).disabled = paused;
     $('resume').disabled = !paused;
     $('confirm').disabled = s.status !== 'reviewed';
     $('download').disabled = s.status !== 'confirmed';
@@ -17,14 +17,91 @@
     if (audioURL) URL.revokeObjectURL(audioURL);
     audioURL = null; $('audio-file').value = ''; $('audio-status').textContent = 'Audio cleared. No file was modified.';
   }
+  function changeAudio(file, patch = {}) {
+    const url = file ? URL.createObjectURL(file) : null;
+    generation++;
+    clearAudio();
+    if (url) {
+      audioURL = url;
+      $('audio').src = url;
+      $('audio-status').textContent = 'Selected audio stays local. Use the player controls to listen.';
+    }
+    s = M.edit(s, patch);
+    render();
+    tell('Audio changed. Review and confirm again.');
+  }
   $('audio-file').addEventListener('change', () => {
-    const file = $('audio-file').files[0]; if (!file) return;
-    clearAudio(); audioURL = URL.createObjectURL(file); $('audio').src = audioURL;
-    $('audio-status').textContent = 'Selected audio stays local. Use the player controls to listen.';
+    const file = $('audio-file').files[0];
+    if (file) changeAudio(file);
   });
+
+  const dialog = $('mix-dialog');
+  $('mix-open').onclick = () => {
+    $('mix-form').reset();
+    $('mix-error').textContent = '';
+    dialog.showModal();
+  };
+  $('mix-cancel').onclick = () => dialog.close();
+  dialog.addEventListener('close', () => $('mix-form').reset());
+  let mixAttempt = 0;
+  function resetCheck() {
+    mixAttempt++;
+    $('mix-approve').disabled = false;
+    $('mix-error').textContent = '';
+  }
+  dialog.addEventListener('close', resetCheck);
+  $('mix-form').addEventListener('input', resetCheck);
+  $('mix-form').onsubmit = async event => {
+    event.preventDefault();
+    const file = $('mix-file').files[0];
+    const note = $('mix-note').value.trim();
+    if (!file?.size || !(file.type.startsWith('audio/') || (!file.type && /[.]wav$/i.test(file.name)))) {
+      $('mix-error').textContent = 'Choose a nonempty audio file.';
+      $('mix-file').focus();
+      return;
+    }
+    if (!note) {
+      $('mix-error').textContent = 'Describe your change before approving.';
+      $('mix-note').focus();
+      return;
+    }
+    const attempt = ++mixAttempt, revision = generation;
+    const probe = new Audio();
+    const url = URL.createObjectURL(file);
+    $('mix-approve').disabled = true;
+    $('mix-error').textContent = 'Checking local audio…';
+    try {
+      const playable = await new Promise(resolve => {
+        const timeout = setTimeout(() => resolve(false), 10000);
+        probe.onloadedmetadata = probe.onerror = event => {
+          clearTimeout(timeout);
+          resolve(event.type === 'loadedmetadata' && probe.duration > 0);
+        };
+        probe.preload = 'metadata';
+        probe.src = url;
+      });
+      if (!dialog.open || attempt !== mixAttempt) return;
+      if (!playable || revision !== generation) {
+        $('mix-error').textContent = 'Could not verify this mix or the session changed. Check your selection and retry.';
+        $('mix-file').focus();
+        return;
+      }
+    } finally {
+      probe.removeAttribute('src');
+      probe.load();
+      URL.revokeObjectURL(url);
+      if (attempt === mixAttempt) $('mix-approve').disabled = false;
+    }
+    changeAudio(file, { note, keepNote: true });
+    $('note').value = note;
+    $('keep-note').checked = true;
+    dialog.close();
+    $('audio').focus();
+    tell('Mix and note ready for private review. Only the note and session details enter the JSON.');
+  };
   $('audio').addEventListener('play', () => { if (s.status === 'paused') $('audio').pause(); });
   $('audio').addEventListener('error', () => { $('audio-status').textContent = 'This audio could not be played. Choose a supported file or skip.'; });
-  $('skip-audio').addEventListener('click', clearAudio);
+  $('skip-audio').addEventListener('click', () => changeAudio(null));
   for (const id of ['title', 'note', 'keep-note']) $(id).addEventListener('input', () => {
     generation++; s = M.edit(s, { title: $('title').value, note: $('note').value, keepNote: $('keep-note').checked });
     render(); tell('Choices changed. Review and confirm again.');
