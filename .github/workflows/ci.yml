@@ -68,6 +68,12 @@ jobs:
       - name: Test draft import cancellation and timing races in Chromium
         run: node --test tests/browser-import.test.js tests/browser-my-apps.test.js tests/browser-clearance.test.js
 
+      - name: Check Citizen DJ metadata picker and private source record
+        run: |
+          node --check sample-picker-model.js
+          node --check sample-picker.js
+          node --test tests/sample-picker.test.js tests/browser-sample-picker.test.js
+
       - name: Test local Morgue Ink outcomes and operator boundaries
         run: node --test tests/morgue.test.js
 

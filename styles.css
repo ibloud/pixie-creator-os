@@ -1633,3 +1633,14 @@ button,:where(html[data-pixie-surface="tools"])  input,:where(html[data-pixie-su
 }
 #mix-dialog::backdrop { background: rgb(0 0 0 / 65%); }
 #mix-dialog :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* Citizen DJ metadata picker · existing Creator workspace tokens. */
+:where(html[data-pixie-surface="creator"]) .sample-picker{margin-block:24px;font-size:1em;line-height:1.7;overflow-wrap:anywhere}
+:where(html[data-pixie-surface="creator"]) .sample-picker summary{min-height:48px;cursor:pointer;font-weight:650;margin-block:12px;align-content:center}
+:where(html[data-pixie-surface="creator"]) .sample-picker label:not(.check){display:block;margin-block:16px 8px;font-weight:600}
+:where(html[data-pixie-surface="creator"]) .sample-picker input,:where(html[data-pixie-surface="creator"]) .sample-picker select,:where(html[data-pixie-surface="creator"]) .sample-picker textarea{font:inherit;max-width:100%;min-width:0;min-height:48px}
+:where(html[data-pixie-surface="creator"]) .sample-picker .check{font-size:1em;min-height:48px;margin-block:20px}
+:where(html[data-pixie-surface="creator"]) .sample-picker .check input{min-height:22px}
+:where(html[data-pixie-surface="creator"]) .sample-picker .actions{margin-block:16px;align-items:stretch}
+:where(html[data-pixie-surface="creator"]) .sample-picker button,:where(html[data-pixie-surface="creator"]) .sample-picker .button{font:inherit;line-height:1.4;white-space:normal;max-width:100%;min-width:0;text-align:left;overflow-wrap:anywhere}
+:where(html[data-pixie-surface="creator"]) .sample-picker #sample-detail{margin-block:24px;padding-block:20px;border-block:1px solid var(--line)}
