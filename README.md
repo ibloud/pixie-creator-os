@@ -54,6 +54,8 @@ The v0.2 local workflow is the default entry point. The tools control panel at `
 
 ### Default artist workflow
 
+- **Find source sounds** in My Studio: search the pinned 132-record Citizen DJ public-domain-dedicated FMA metadata subset, review an item and explicitly export a private provenance record. Audio acquisition remains a user action at the official source. See [Citizen DJ workflow and limits](docs/artist-workflow.md#find-source-sounds--citizen-dj-metadata-picker). No live LoC API or automatic media import is connected.
+
 [Johnson ↔ DAW ↔ PIXIE](docs/artist-workflow.md#johnson-to-daw-to-pixie) covers the synthetic test. [Try both products](docs/artist-workflow.md#try-both-products) or [help develop the handoff](docs/artist-workflow.md#help-develop-the-handoff). External sharing remains on hold even after local confirmation.
 
 - Select and preview local audio, video or image media; no upload or remote fetch.
