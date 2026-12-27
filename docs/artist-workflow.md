@@ -421,7 +421,7 @@ and manifest. In [Creator session](../session.html), choose **Bring back a revis
 A producer configures Johnson for potential collaborators and learners. Approved
 song references and production explanations lead to original A/B exercises and
 a brief. Johnson cannot book a producer, grant reuse rights or speak for an
-artist. No Ren involvement is implied. Exclude his recordings from tests.
+artist. No Ren involvement or endorsement is implied. Exclude his recordings from tests. Whenever a PIXIE project or handoff references Ren's (or another artist's) work, keep the creator and applicable recording/composition/image/photography rights holders credited with the authorized source link; all third-party rights remain reserved. The linked educational demo is independent and noncommercial, not a blanket fair-use clearance or a commercial license. See [Johnson's identity and rights record](https://github.com/ibloud/tarantula-clone-hero/blob/main/docs/JOHNSON.md) and [lesson rights policy](https://github.com/ibloud/tarantula-clone-hero/blob/main/docs/ETHICAL_MUSIC_LESSONS.md). Do not extract protected media or carry this image into paid deliverables, marketing, voice replication or new sync without separate verified authorization; keep rights review and creator-selected private data separate.
 
 The DAW owns the editable session, recordings and mix. The producer uses Logic
 Pro on Mac and the learner uses GarageBand on iPad as reference setups. Both
