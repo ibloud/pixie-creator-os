@@ -583,3 +583,7 @@ workflow proves useful.
 
 **Acceptance:** the artist can identify exactly what changed and what remains unknown, reopen the original editable version, reject a candidate without losing the original, specify a paid or unpaid feedback scope, and retain exclusive control over the next handoff. Keep the existing external sharing hold and every prior rights/consent gate. This is a design and documentation result, not evidence of live integration, agency agreement, endorsement, clinical benefit or technical listening acceptance.
 
+
+## Compose a local score (pilot)
+
+My Studio now offers a short MusicXML pitch editor, optional reference tone, and revised local copy. Source and rights stay with the artist; no automatic project or publishing handoff. Keep full MIDI and recorded mix separate pending producer review. See [composition and native Files handoff](score-handoff.md) for supported formats, review asks and limitations. The native adapter needs physical-device acceptance.

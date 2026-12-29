@@ -1,0 +1,48 @@
+name: iPad development shell build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - 'scripts/stage-ios-web.py'
+      - 'score-bridge.js'
+      - 'data/score-example.js'
+      - 'index.html'
+      - 'styles.css'
+      - '.github/workflows/ios-score-build.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - 'scripts/stage-ios-web.py'
+      - 'score-bridge.js'
+      - 'data/score-example.js'
+      - 'index.html'
+      - 'styles.css'
+      - '.github/workflows/ios-score-build.yml'
+
+permissions:
+  contents: read
+jobs:
+  unsigned-simulator:
+    if: github.event.repository.private == false
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Stage whitelisted public workspace
+        run: python3 scripts/stage-ios-web.py
+      - name: Generate the local development project
+        run: |
+          command -v xcodegen || brew install xcodegen
+          cd ios/PIXIE
+          xcodegen generate
+      - name: Build unsigned iOS Simulator target
+        run: |
+          cd ios/PIXIE
+          xcodebuild -project PIXIE.xcodeproj -scheme PIXIE -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/pixie-ios" \
+            CODE_SIGNING_ALLOWED=NO build
+          test -s "$RUNNER_TEMP/pixie-ios/Build/Products/Debug-iphonesimulator/PIXIE.app/Web/index.html"
+          test -s "$RUNNER_TEMP/pixie-ios/Build/Products/Debug-iphonesimulator/PIXIE.app/Web/score-bridge.js"

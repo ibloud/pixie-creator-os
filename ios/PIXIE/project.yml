@@ -12,6 +12,10 @@ targets:
       - path: .
         excludes:
           - project.yml
+          - Web
+      - path: Web
+        type: folder
+        buildPhase: resources
     info:
       path: Info.plist
     settings:
