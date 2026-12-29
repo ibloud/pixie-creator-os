@@ -1647,3 +1647,10 @@ button,:where(html[data-pixie-surface="tools"])  input,:where(html[data-pixie-su
 
 /* Local composition: same creator card, touch targets and reading settings. */
 :where(html[data-pixie-surface="creator"]) .score-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px;margin-block:16px}:where(html[data-pixie-surface="creator"]) .score-fields label{display:flex;flex-direction:column;gap:6px;min-inline-size:0}:where(html[data-pixie-surface="creator"]) .score-workbench :is(select,input[type=file]){max-inline-size:100%;min-inline-size:0;min-block-size:48px}:where(html[data-pixie-surface="creator"]) .score-workbench .actions{flex-wrap:wrap}:where(html[data-pixie-surface="creator"]) .score-workbench [hidden]{display:none!important}
+
+/* At high magnification, native select/file/button minimum contents may be wider than their card. */
+:where(html[data-pixie-surface="creator"]) .score-workbench{min-inline-size:0;overflow-wrap:anywhere}
+:where(html[data-pixie-surface="creator"]) .score-workbench :is(details,summary,label,.actions){min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+:where(html[data-pixie-surface="creator"]) .score-workbench .actions>*{min-inline-size:0;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;padding-inline:.45em}
+:where(html[data-pixie-surface="creator"]) .score-workbench :is(input[type=file],select){inline-size:100%;max-inline-size:100%;min-inline-size:0;overflow:hidden}
+:where(html[data-pixie-surface="creator"]) .score-workbench input[type=file]::file-selector-button{max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;padding-inline:.35em;margin-inline-end:0}
