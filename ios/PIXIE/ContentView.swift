@@ -1,5 +1,6 @@
 import SwiftUI
 import WebKit
+import UIKit
 
 struct ContentView: View {
     @StateObject private var bridge = NativeBridge()
@@ -24,6 +25,7 @@ struct PIXIEWKWebView: UIViewRepresentable {
         let configuration = WKWebViewConfiguration()
         configuration.defaultWebpagePreferences.allowsContentJavaScript = true
         configuration.userContentController.add(context.coordinator, name: "pixieNative")
+        configuration.userContentController.addScriptMessageHandler(context.coordinator, contentWorld: .page, name: "pixieScoreFiles")
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
@@ -40,13 +42,35 @@ struct PIXIEWKWebView: UIViewRepresentable {
 
     func updateUIView(_ webView: WKWebView, context: Context) {}
 
-    final class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler, WKScriptMessageHandlerWithReply {
+        private let scoreFiles = ScoreFilesAdapter()
         let bridge: NativeBridge
         init(bridge: NativeBridge) { self.bridge = bridge }
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-            guard message.name == "pixieNative" else { return }
+            guard message.name == "pixieNative", message.frameInfo.isMainFrame, isLocalIndex(message) else { return }
             bridge.receive(message.body)
+        }
+
+        // Never expose native Files to remote pages or embedded frames.
+        private func isLocalIndex(_ message: WKScriptMessage) -> Bool {
+            guard message.frameInfo.isMainFrame,
+                  let expected = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web"),
+                  let top = message.webView?.url, top.isFileURL,
+                  let frame = message.frameInfo.request.url, frame.isFileURL else { return false }
+            let path = expected.standardizedFileURL.path
+            return top.standardizedFileURL.path == path && frame.standardizedFileURL.path == path
+        }
+
+        func userContentController(_ userContentController: WKUserContentController,
+                                   didReceive message: WKScriptMessage,
+                                   replyHandler: @escaping (Any?, String?) -> Void) {
+            guard message.name == "pixieScoreFiles", isLocalIndex(message),
+                  var presenter = message.webView?.window?.rootViewController else {
+                replyHandler(nil, "Native score access is permitted only from bundled My Studio."); return
+            }
+            while let presented = presenter.presentedViewController { presenter = presented }
+            scoreFiles.request(message.body, from: presenter, reply: replyHandler)
         }
     }
 }
@@ -59,11 +83,11 @@ final class NativeBridge: ObservableObject {
     func receive(_ body: Any) {
         // Native bridge boundary only. No capability is marked connected here.
         // Add a real adapter only when the corresponding Apple permission and API are configured.
-        print("PIXIE native bridge message:", body)
+        // Intentionally do not log message bodies (may contain private source data).
     }
 
     func handle(url: URL) {
-        print("PIXIE URL:", url.absoluteString)
+        // No automatic URL handling or logging in the scaffold.
     }
 }
 

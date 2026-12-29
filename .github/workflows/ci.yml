@@ -74,6 +74,12 @@ jobs:
           node --check sample-picker.js
           node --test tests/sample-picker.test.js tests/browser-sample-picker.test.js
 
+      - name: Test composition and mocked native Files round trip
+        run: |
+          node --check score-bridge.js
+          node --test tests/browser-score-bridge.test.js
+          python3 scripts/stage-ios-web.py
+
       - name: Test local Morgue Ink outcomes and operator boundaries
         run: node --test tests/morgue.test.js
 

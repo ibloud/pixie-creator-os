@@ -13,7 +13,7 @@ This directory contains the native shell scaffold for local Xcode testing.
 
 ## Local testing
 
-Open `ios/PIXIE/PIXIE.xcodeproj` in Xcode and select a Personal Team for signing. A physical-device build with free provisioning is a development test only; it is not App Store Connect configuration.
+From the repository root run `python3 scripts/stage-ios-web.py`, then `cd ios/PIXIE && xcodegen generate` on a Mac with XcodeGen. Open the generated `PIXIE.xcodeproj` in Xcode and select a Personal Team for signing. The explicitly whitelisted Web bundle includes the Creator OS composition pilot; native score open/save uses a restricted main-frame document picker. No native compilation or device acceptance is claimed. See [score handoff](../docs/score-handoff.md). A physical-device build with free provisioning is a development test only; it is not App Store Connect configuration.
 
 Before distribution, replace the development bundle identifier with the real Apple App ID and configure the required capabilities in Xcode and the Apple developer portal.
 
