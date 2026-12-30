@@ -62,6 +62,17 @@ The PDS adapter is a fallback for portable creator records and interoperable ide
 
 Mixxx remains the hardware/DJ engine. The web UI can represent a connected controller, MIDI mapping, deck state, and routing, but should not claim browser access to arbitrary hardware until Web MIDI/HID/Audio capabilities and permission flows are actually available.
 
+### Dedicated companion workflow (design proposal, 30 December 2026)
+
+The owner-directed personal-device direction extends the existing browser workflow; it does not replace it or imply a working dedicated OS. See [Device Stewardship's personal devices and venue fleet record](https://github.com/ibloud/pixie-device-stewardship/blob/main/docs/HARDWARE-PATHWAYS.md) for the selected hardware, economics, repair and acceptance gates. [Training PR #124](https://github.com/Loptr-Lab/training/pull/124) owns the character-led industrial design exercise.
+
+1. **Socialite / Grad Student:** proposed standard T-Embed rotary interface selects a fictional source or invitation and previews the exact information before an affirmative share.
+2. **Curator / PIXIE:** proposed Cardputer ADV receives the approved payload only, may decline it, and can prepare a short local annotation. Neither device runs Creator OS's full media workspace or a local general-purpose AI model.
+3. **Tablet/browser:** larger accessible view of the same chosen receipt, edits and review; explicit local draft export/import preserves stable object identity. Keep original media files separate. No automatic post, message, upload or external account.
+4. **Home services:** local private assets, authenticated game/session service and recovery backups remain separate from any AT Protocol PDS. The PDS is optional, for consented portable identity and records; never make private project files, real locations, credentials or game authority public by default.
+
+First build gate: exercise the handoff with synthetic data, offline pending state, accept/decline, stable receipt ID, reconnect and duplicate rejection; confirm clear/forget, review and accessible alternative. Only then assess local transport and a dedicated tablet or home server. No handset firmware, fit-approved case, device-to-device transport, PDS link, or physical device accessibility has been verified. The existing native iPad scaffold does not establish a supported Linux iPad replacement. GerryLand devices are a separate venue-owned temporary fleet; no shared runtime or automatic cross-world state.
+
 ## Ubuntu Studio influence
 
 The workstation is organized around production tasks rather than generic productivity apps: audio sources, recording, routing, MIDI, live output, project files, and publishing.
