@@ -40,3 +40,14 @@ source and observed live behavior separately. Automated checks do not establish 
 iPad/Safari/VoiceOver acceptance. MCP tools do not automatically discover or enforce this file.
 
 No nested AGENTS.md was found in the inspected revision; add one only for materially different directory requirements.
+
+## Production desk presentation — 31 December 2026
+
+Read the production-desk section of [design-qa.md](design-qa.md) before editing
+the Creator surface. Maintain one stylesheet and use the existing action-group
+component for adjacent primary/secondary actions (visible gap, equal row
+geometry, 48px targets, wrap at narrow or enlarged text). Keep navigation,
+private handoff, local draft recovery and clearance states intact. Do not add
+a separate dashboard or simulated hardware connection to represent a link.
+Run `node --test tests/browser-production-desk.test.js` with the existing
+Chromium test dependency; physical iPad/VoiceOver tests remain separate.

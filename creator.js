@@ -20,7 +20,10 @@
     if (!['work','prepare','share','connections','audience','events','money','hardware','rights','pixie'].includes(view)) view = 'work';
     for (const name of ['work','prepare','share','connections','audience','events','money','hardware','rights','pixie']) $('view-' + name).hidden = name !== view;
     document.querySelectorAll('[data-view]').forEach(b => {
-      if (b.dataset.view === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+      if (b.dataset.view === view || (b.dataset.view === 'work' && ['prepare','share'].includes(view))) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.studio-steps [data-go]').forEach(b => {
+      if (b.dataset.go === view) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
     });
     history.replaceState(null, '', '#' + view);
     $(view === 'work' ? 'work-heading' : view + '-heading').focus();
