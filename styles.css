@@ -1719,3 +1719,11 @@ button,:where(html[data-pixie-surface="tools"])  input,:where(html[data-pixie-su
 :where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths .step-label {margin-top:0;}
 :where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths h3 {margin:.4em 0;}
 :where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths .card > p:not(.step-label) {margin:.3em 0 .75em;}
+
+/* Reserve two readable lines at desktop widths so different platform fonts
+   never create mismatched adjacent path actions. Height remains content-led. */
+@media(min-width:1101px){
+  :where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths .studio-action-group > * {
+    min-height:max(48px,calc(2.8em + 1.3rem + 2px));
+  }
+}
