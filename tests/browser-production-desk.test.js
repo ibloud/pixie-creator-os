@@ -62,6 +62,13 @@ test('production desk and affected routes reflow at standard and 200% text sizes
    assert.ok(action.gap>=8,'CTA gap '+width+' '+size);
    assert.ok(!action.sameRow||(action.sameWidth&&action.sameHeight),'matched CTA geometry '+width+' '+size);
  }
+ for(const width of [1366,1440]){
+   await page.setViewportSize({width,height:1000});
+   await page.evaluate(()=>document.documentElement.style.setProperty('--creator-text-size','20px'));
+   const rects=await page.locator('.studio-paths .studio-action-group > *').evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {height:r.height,width:r.width};}));
+   assert.ok(Math.max(...rects.map(r=>r.height))-Math.min(...rects.map(r=>r.height))<2,'all desktop path buttons have matching height '+width);
+   assert.ok(Math.max(...rects.map(r=>r.width))-Math.min(...rects.map(r=>r.width))<2,'all desktop path buttons have matching width '+width);
+ }
  await page.setViewportSize({width:1440,height:1000});
  await page.evaluate(()=>document.documentElement.style.setProperty('--creator-text-size','20px'));
  await page.locator('.studio-steps [data-go="work"]').click();
