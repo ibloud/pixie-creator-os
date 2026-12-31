@@ -56,3 +56,35 @@ Implemented on the review branch:
 Deferred: framework/UI SDK adoption, command palette, virtualized catalog, drag-only reorder, timeline/canvas and broad visual redesign. These require a concrete use case and must preserve keyboard alternatives and the current architecture.
 
 Acceptance: run the existing Creator unit/browser suite, especially `tests/my-apps.test.js` and `tests/browser-my-apps.test.js`. Confirm the browser test uses a local HTTP server and synthetic external destinations only. Physical Safari/iPad/VoiceOver validation remains outstanding; Chromium test coverage is not device certification.
+
+## Production desk — 31 December 2026
+
+Owner direction: make Creator OS the device-first continuation of PIXIE's private
+project workflow rather than another general dashboard. Preserve the existing
+Creator system palette (charcoal and pink), system font, all eight navigation
+destinations, file inputs, draft IDs, explicit review, local-only media and
+external-sharing clearance hold. The visible workflow is project context →
+current work → prepare → review/handoff. The secondary tool list is a disclosure;
+the same destinations remain accessible. The four production-path cards link to
+existing audio, story, audience, event, app and hardware surfaces. A 3D source remains
+in the creator's own Files/editor; the page only previews images/video/audio.
+My Hardware describes the proposed rotary T-Embed / Socialite and Cardputer ADV / Curator → tablet → home services path from [PR #79](https://github.com/ibloud/pixie-creator-os/pull/79), distinctly marking physical/virtual and private/PDS boundaries. No new hardware or app connection, native export, publisher, account or database. The unmerged score and native Files slice in [PR #78](https://github.com/ibloud/pixie-creator-os/pull/78) remains separately reviewable; do not infer that feature is in main or silently merge it. Reconcile overlapping presentation changes before either release.
+
+Action groups use the single shared styles.css: intrinsic responsive columns,
+a visible 12px gap, matched geometry when side by side, 48px minimum targets,
+readable wrapping labels and primary/secondary roles. Standalone prose fills
+its available column. Keep state words and focused headings; 20/24/28px
+preferences are retained, with 40px (200% of 20px) used for reflow checks.
+The fictional house spot is separate from the workflow, has an alt description
+and visible caption, and never triggers a pop-up or sound. New AI-assisted
+crossover imagery is based on the existing approved comic panel in
+[Loptr-Lab/pixie-ecosystem-guide](https://github.com/Loptr-Lab/pixie-ecosystem-guide/blob/main/assets/pixie-phuck-howd-you-get-in-here.webp).
+Creative direction: Dominique Devereaux; AI-assisted illustration. It is a
+review candidate, not a claim about physical device capability or new canon.
+No third-party logo, character or music has been included.
+
+Browser acceptance: tests/browser-production-desk.test.js tests local start,
+keyboard focus, linked-project return disabled without consent, draft continuity,
+clearance hold, routes and action-group geometry. Tests reflow all ten views at
+320/390/820/1440 CSS px, with 20px and 40px text. Actual iPad Safari, Files,
+hardware input and VoiceOver remain separate tester acceptance.

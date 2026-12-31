@@ -52,6 +52,17 @@ The v0.2 local workflow is the default entry point. The tools control panel at `
 
 **Stable pre-alpha handoff:** see [docs/stable-prealpha-handoff.md](docs/stable-prealpha-handoff.md). This is the continuity contract for future maintainers: it preserves the distinction between code, runtime behavior, external reality, narrative material, and proposed work, and defines the rules for strings, identity, provenance, and time-bound observations.
 
+### Production desk and device-first workflow
+
+The Creator review entry places the private project route (My PIXIE) and device
+capability check beside the local workflow. The current piece, three prepare/review
+steps, and four production paths expose existing tools without replacing them.
+See [production desk design and acceptance](design-qa.md#production-desk--31-december-2026).
+Companion owns private project persistence; its explicit handoff and save
+confirmation are unchanged. Audio, story, visual production and rehearsal
+remain separate existing/manual workflows, not newly connected services.
+The external-sharing clearance hold still applies.
+
 ### Default artist workflow
 
 - **Find source sounds** in My Studio: search the pinned 132-record Citizen DJ public-domain-dedicated FMA metadata subset, review an item and explicitly export a private provenance record. Audio acquisition remains a user action at the official source. See [Citizen DJ workflow and limits](docs/artist-workflow.md#find-source-sounds--citizen-dj-metadata-picker). No live LoC API or automatic media import is connected.

@@ -1644,3 +1644,86 @@ button,:where(html[data-pixie-surface="tools"])  input,:where(html[data-pixie-su
 :where(html[data-pixie-surface="creator"]) .sample-picker .actions{margin-block:16px;align-items:stretch}
 :where(html[data-pixie-surface="creator"]) .sample-picker button,:where(html[data-pixie-surface="creator"]) .sample-picker .button{font:inherit;line-height:1.4;white-space:normal;max-width:100%;min-width:0;text-align:left;overflow-wrap:anywhere}
 :where(html[data-pixie-surface="creator"]) .sample-picker #sample-detail{margin-block:24px;padding-block:20px;border-block:1px solid var(--line)}
+
+/* Production desk — existing Creator-only visual roles and shared stylesheet.
+   Relative sizing, continuous text flow, one consistent action group. */
+:where(html[data-pixie-surface="creator"]) .creator-environment {
+  line-height:1.7;
+}
+:where(html[data-pixie-surface="creator"]) .creator-environment .topbar {
+  gap:1rem; flex-wrap:wrap; padding:1rem clamp(1rem,3vw,2rem);
+}
+:where(html[data-pixie-surface="creator"]) .creator-environment .brand {font-size:1.05em; flex-wrap:wrap; min-width:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .brand span:last-child {display:inline; font-size:.85em; white-space:normal; border:0; padding:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .local-badge {font-size:.8em; max-width:100%; overflow-wrap:anywhere;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .shell {grid-template-columns:minmax(12rem,16rem) minmax(0,1fr);}
+:where(html[data-pixie-surface="creator"]) .creator-environment .sidebar {gap:1.25rem; padding:1rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .sidebar nav {gap:.5rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .sidebar nav button {font-size:.95em; min-height:48px; padding:.6rem .75rem; width:100%; line-height:1.35;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .sidebar-bottom {display:block; padding:0; font-size:.85em;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .sidebar-bottom summary {cursor:pointer; min-height:48px; padding:.5rem .25rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-links {display:grid; gap:.5rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-links a {display:flex; align-items:center; min-height:48px; overflow-wrap:anywhere;}
+:where(html[data-pixie-surface="creator"]) .creator-environment main {max-width:100%; padding:clamp(.8rem,2.5vw,2rem); min-width:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .creator-reading {margin:0 0 .8rem; max-width:100%;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .workspace-meta {font-size:.75em; letter-spacing:.08em; flex-wrap:wrap; margin-bottom:.75rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-steps {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr)); gap:.75rem; margin-bottom:1rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-steps button {min-width:0; overflow-wrap:anywhere; text-align:center; font-size:.9em; padding:.65rem .85rem; line-height:1.35;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-steps button[aria-current="step"] {background:var(--button); color:var(--ink); border-color:var(--button);}
+:where(html[data-pixie-surface="creator"]) .creator-environment h1 {font-size:clamp(1.65em,3.4vw,2.2em); max-width:none; letter-spacing:-.02em; line-height:1.2; overflow-wrap:anywhere;}
+:where(html[data-pixie-surface="creator"]) .creator-environment h2 {font-size:1.3em; line-height:1.3; overflow-wrap:anywhere;}
+:where(html[data-pixie-surface="creator"]) .creator-environment h3 {font-size:1.15em; line-height:1.3; overflow-wrap:anywhere;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .lede {max-width:none; font-size:1em; line-height:1.7; margin-bottom:1rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-hero {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); align-items:start; gap:1.25rem; margin-bottom:1.5rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-intro {padding:.5rem 0; min-width:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-intro .step-label {color:var(--accent); margin-top:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-context {background:#292026; border:1px solid #694249; border-radius:.85rem; padding:1.1rem; min-width:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-context h2 {margin-top:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .work-layout,
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); gap:1.25rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .card {padding:clamp(.9rem,2vw,1.5rem); min-width:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .card p,
+:where(html[data-pixie-surface="creator"]) .creator-environment .storage-note {max-width:none;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-action-group {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr)); gap:.75rem; align-items:stretch; margin-top:1rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-action-group > * {min-width:0; width:100%; min-height:48px; height:100%; font:inherit; font-weight:600; padding:.65rem .85rem; line-height:1.4; text-align:center; overflow-wrap:anywhere;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-production {margin:1.5rem 0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths article {display:flex; flex-direction:column; align-items:stretch;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths .actions {margin-top:auto; padding-top:1rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .media-preview {min-height:6rem; margin:1rem 0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .empty-preview {font-size:.85em; padding:.75rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-house {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr)); gap:1.25rem; align-items:center; border-top:1px solid var(--line); margin:1.5rem 0; padding-top:1.5rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-house figure {margin:0; min-width:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-house img {width:100%; height:auto; display:block; border-radius:.75rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-house figcaption {font-size:.8em; color:var(--muted); margin-top:.5rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-handoff-steps {padding-inline-start:1.5em;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-handoff-steps li + li {margin-top:.75rem;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .actions:not(.studio-action-group) {gap:.75rem; align-items:stretch;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .actions > a:not(.button) {display:inline-flex; align-items:center; min-height:48px;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .actions > * {max-width:100%; overflow-wrap:anywhere; min-width:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment input[type=file] {width:100%; min-width:0;}
+@media(max-width:1100px){
+  :where(html[data-pixie-surface="creator"]) .creator-environment .shell {display:block;}
+  :where(html[data-pixie-surface="creator"]) .creator-environment .sidebar nav {grid-template-columns:repeat(auto-fit,minmax(min(100%,7em),1fr));}
+  :where(html[data-pixie-surface="creator"]) .creator-environment .sidebar nav button {border:1px solid var(--line); justify-content:center; text-align:center;}
+  :where(html[data-pixie-surface="creator"]) .creator-environment .sidebar nav button[aria-current] {border-color:#694249;}
+}
+:where(html[data-pixie-surface="creator"]) .creator-environment button,
+:where(html[data-pixie-surface="creator"]) .creator-environment .button {max-width:100%; min-width:0; white-space:normal; overflow-wrap:anywhere;}
+:where(html[data-pixie-surface="creator"]) .creator-environment main li {overflow-wrap:anywhere;}
+:where(html[data-pixie-surface="creator"]) .creator-environment main .badge {display:inline-block; max-width:100%; overflow-wrap:anywhere;}
+/* Four paths form two balanced pairs, never a stranded third-plus-one row. */
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths {grid-template-columns:repeat(auto-fit,minmax(min(100%,max(20em,calc(50% - .625rem))),1fr));}
+@media(max-width:680px){
+  :where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths {grid-template-columns:1fr;}
+}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths .step-label {margin-top:0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths h3 {margin:.4em 0;}
+:where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths .card > p:not(.step-label) {margin:.3em 0 .75em;}
+
+/* Reserve two readable lines at desktop widths so different platform fonts
+   never create mismatched adjacent path actions. Height remains content-led. */
+@media(min-width:1101px){
+  :where(html[data-pixie-surface="creator"]) .creator-environment .studio-paths .studio-action-group > * {
+    min-height:max(48px,calc(2.8em + 1.3rem + 2px));
+  }
+}
