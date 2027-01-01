@@ -21,6 +21,14 @@ Before changing behavior, read:
 
 The repository distinguishes implemented behavior from adapters, proposals, observations, and narrative material. Preserve that distinction.
 
+## Reuse and prospective 2027 licensing review
+
+The public demo supports inspection, scoped contribution and testing; it is not proof of a general software or asset license. As of the 1 January 2027 source-tree review, the repository has no general root LICENSE file. [The bundled Ink runtime license](morgue/vendor/INKJS-LICENSE.md) remains separately applicable to the runtime it covers. Public visibility or GitHub's public fork functionality does not automatically authorize independent redistribution, commercial exploitation, or derivative use.
+
+Owner-requested planning direction for 2027: after an original-code and contributor-authority inventory, consider an expressly enumerated MIT grant for verified, independently owned reusable software modules and tests. Document any separately licensed material, attribution, copyright owner and file-level exceptions. Keep the story/character IP, original media, marks, participant data and third-party integrations under their existing applicable terms unless their respective owners explicitly authorize a new scope. No Epic/Fab/Paragon assets or other restricted third-party works are licensed here. No new license grant or revocation is made by this note.
+
+A creator learning from our workflow may use their own material and independently recreate a process; adapting actual repository assets or code requires a verified permission for the proposed use. Request a specific written permission if no existing grant applies. Before any new license file is adopted, identify the covered files, existing contributor and third-party rights, historical grants, commercial/noncommercial scope and disposition, then obtain the owner's approval and independent IP review where needed. See the [provenance and attribution governance](docs/governance/provenance-attribution.md) and [GitHub licensing explanation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+
 ## Contribution rule
 For every change, answer: What does the code do? What can a user reproduce now? Does it contact or depend on an external system? What new claim, permission, identity, or durable record does it introduce?
 
