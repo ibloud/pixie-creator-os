@@ -17,6 +17,8 @@
   }
   const run = fn => { try { fn(); } catch (e) { tell(e.message + '.'); $('workspace-status').focus(); } };
   function navigate(view) {
+    const evidenceRoute = view === 'production-evidence-heading';
+    if (evidenceRoute) view = 'work';
     if (!['work','prepare','share','connections','audience','events','money','hardware','rights','pixie'].includes(view)) view = 'work';
     for (const name of ['work','prepare','share','connections','audience','events','money','hardware','rights','pixie']) $('view-' + name).hidden = name !== view;
     document.querySelectorAll('[data-view]').forEach(b => {
@@ -25,8 +27,8 @@
     document.querySelectorAll('.studio-steps [data-go]').forEach(b => {
       if (b.dataset.go === view) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
     });
-    history.replaceState(null, '', '#' + view);
-    $(view === 'work' ? 'work-heading' : view + '-heading').focus();
+    history.replaceState(null, '', '#' + (evidenceRoute ? 'production-evidence-heading' : view));
+    $(evidenceRoute ? 'production-evidence-heading' : view === 'work' ? 'work-heading' : view + '-heading').focus();
   }
   function render() {
     if(window.PixieCreatorWorkspace)window.dispatchEvent(new Event('pixie-creator-draft-change'));
