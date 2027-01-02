@@ -86,3 +86,14 @@ No credentials are hard-coded in the prototype.
 The creator-side workflow is **Creator OS → My Audience → Digital Jockey Studio**. It supports a local project brief and reusable prompt generator. The public-facing reference experience is **Play It Forward → Your Week on Air**. Creator OS and Play It Forward are related products, not one shared runtime or database.
 
 The social model is one network, many stations: DJ identity, station profile, show archive, tracklist, credits, discovery, follows, recommendations and collaboration. AT Protocol / Atmosphere is the intended portable social layer; authentication, public records, follows, feeds, moderation and publishing are still planned. See [Digital Jockey Network](digital-jockey-network.md) for the phased architecture and explicit boundaries.
+
+### Local production evidence review
+The production desk accepts explicit Files selection of a Sketchpad JSON
+(`loptr-character-sketchpad-v1`) or an Atlas canonical review JSON
+(`open-story-atlas-club-cotton-v1`). Structural checks and independent
+baseline-difference counting are local; an imported report's source
+fingerprints and engine results are not authenticated or rerun. The original
+can be downloaded unchanged or cleared from memory. This does not modify a
+creator draft, grant production clearance, publish, sync, or save a Companion
+project. Existing private project handoffs and OAuth remain unchanged. No
+private evidence records belong in the public repository or test fixtures.

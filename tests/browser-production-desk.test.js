@@ -76,3 +76,12 @@ test('production desk and affected routes reflow at standard and 200% text sizes
  if(process.env.PIXIE_DESK_SCREENSHOT){await page.screenshot({path:process.env.PIXIE_DESK_SCREENSHOT,fullPage:true});}
  await page.close();
 });
+
+test('production evidence deep link focuses the review heading',async()=>{
+ const page=await browser.newPage();
+ await page.goto(base+'/#production-evidence-heading');
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'production-evidence-heading');
+ assert.equal(await page.locator('#production-evidence-file').isVisible(),true);
+ assert.match(page.url(),/#production-evidence-heading$/);
+ await page.close();
+});

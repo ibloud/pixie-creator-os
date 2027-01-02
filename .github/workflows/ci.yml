@@ -50,7 +50,7 @@ jobs:
           node --check creator-model.js
           node --check creator.js
       - name: Test artist review, handoff and recovery contracts
-        run: node --test tests/creator.test.js
+        run: node --test tests/creator.test.js tests/production-evidence.test.js
 
       - name: Install Chromium browser test dependency
         run: |
