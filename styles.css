@@ -1727,3 +1727,7 @@ button,:where(html[data-pixie-surface="tools"])  input,:where(html[data-pixie-su
     min-height:max(48px,calc(2.8em + 1.3rem + 2px));
   }
 }
+
+/* Local production file review: wrap status without horizontal scroll. */
+#production-evidence-status { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+#production-evidence-file { max-width: 100%; }
